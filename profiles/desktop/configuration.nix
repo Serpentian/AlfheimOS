@@ -19,6 +19,7 @@
         ../../system/llms
         ../../system/apps/platformio.nix
         ../../system/gaming/steam.nix
+        ../../system/gaming/vr.nix
         # ../../system/gaming/aagl.nix
         ../../system/gaming/nethack.nix
         ../../themes/lib/common.nix
