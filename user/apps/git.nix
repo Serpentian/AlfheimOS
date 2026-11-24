@@ -1,4 +1,4 @@
-{ config, lib, ...}: let
+{ config, lib, settings, ...}: let
     colors = config.lib.stylix.colors.withHashtag;
     deltaCommand = lib.getExe config.programs.delta.package;
     blend = background: accent: percent: "#" + lib.concatMapStrings (offset: let
@@ -21,7 +21,7 @@ in {
                     insteadOf = "https://github.com/tarantool";
                 };
             };
-            core.editor = "nvim";
+            core.editor = settings.preferredEditor;
             user = {
                 name = "Nikita Zheleztsov";
                 email = "n.zheleztsov@proton.me";
@@ -76,6 +76,7 @@ in {
     programs.lazygit = {
         enable = true;
         settings = {
+            os.editPreset = settings.preferredEditor;
             gui = {
                 switchTabsWithPanelJumpKeys = true;
                 colorScheme = if config.stylix.polarity == "either"
