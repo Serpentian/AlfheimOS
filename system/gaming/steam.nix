@@ -27,6 +27,7 @@
 
     environment.systemPackages = with pkgs; [
         (mangohud.override { lowerBitnessSupport = true; })
+        _bs-manager
         gamescope
     ];
 

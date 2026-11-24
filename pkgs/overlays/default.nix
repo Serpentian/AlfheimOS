@@ -18,6 +18,7 @@ final: prev: {
         }
     else prev.sway-unwrapped;
 
+    _bs-manager = final.callPackage ../bs-manager.nix {};
     _codex-bin = final.callPackage ../codex-bin.nix {};
     _nemu = final.callPackage ../nemu.nix {};
     _hydra = final.callPackage ../hydra.nix {};

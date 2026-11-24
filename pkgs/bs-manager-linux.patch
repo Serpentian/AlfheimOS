@@ -1,0 +1,36 @@
+diff --git a/src/main/services/steam.service.ts b/src/main/services/steam.service.ts
+--- a/src/main/services/steam.service.ts
++++ b/src/main/services/steam.service.ts
+@@ -1,4 +1,5 @@
+ import { RegDwordValue } from "regedit-rs"
++import { execFile } from "node:child_process";
+ import path from "path";
+ import { parse } from "@node-steam/vdf";
+ import { readFile } from "fs/promises";
+@@ -44,8 +45,8 @@ export class SteamService {
+     public async isSteamRunning(): Promise<boolean> {
+-        const steamProcessRunning = await isProcessRunning(SteamService.PROCESS_NAME);
+         if (process.platform === "linux") {
+-            return steamProcessRunning;
++            return (await this.getSteamPid()) !== null;
+         }
++        const steamProcessRunning = await isProcessRunning(SteamService.PROCESS_NAME);
+         const activeUser = await this.getActiveUser().catch(err => log.error(err));
+         return steamProcessRunning && !!activeUser;
+     }
+@@ -53,3 +54,15 @@ export class SteamService {
+     public async getSteamPid(): Promise<number> {
++        // Recent Steam clients do not always run steam-runtime-launcher-service.
++        // Match this user's client exactly, excluding steamwebhelper and games.
++        if (process.platform === "linux") {
++            return new Promise(resolve => {
++                execFile(
++                    "@pgrep@",
++                    ["-u", String(process.getuid()), "-x", "steam"],
++                    (error, stdout) => resolve(error ? null : Number.parseInt(stdout, 10) || null),
++                );
++            });
++        }
++
+         return getProcessId(SteamService.PROCESS_NAME);
+     }
