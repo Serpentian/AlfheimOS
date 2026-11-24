@@ -12,6 +12,7 @@
         ./neovide.nix
 
         # Editor plugins
+        ./plugins/editor/lsp.nix
         ./plugins/editor/nvimtree.nix
         ./plugins/editor/treesitter.nix
         ./plugins/editor/gitsigns.nix
