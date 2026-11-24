@@ -4,12 +4,22 @@
 
     hardware.xpadneo.enable = true; # Xbox controller.
 
+    # nixpkgs.overlays = [
+    #     (_final: prev: {
+    #         # Enable Wayland Remote Play capture, including in the VR override.
+    #         steam = prev.steam.override (args: {
+    #             extraArgs = (args.extraArgs or "") + " -pipewire";
+    #         });
+    #     })
+    # ];
+
     programs.steam = {
         enable = true;
         protontricks.enable = true;
         # remotePlay.openFirewall = true; # Steam Remote Play.
         # dedicatedServer.openFirewall = true; # Source Dedicated Server.
         extraCompatPackages = with pkgs; [ proton-ge-bin ];
+        remotePlay.openFirewall = true;
         gamescopeSession = {
             enable = true;
         };
