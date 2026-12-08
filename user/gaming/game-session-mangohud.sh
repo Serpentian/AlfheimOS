@@ -12,16 +12,7 @@ steamArgs=(
     -pipewire-dmabuf
     -tenfoot
 )
-mangoConfig=(
-    cpu_temp
-    gpu_temp
-    ram
-    vram
-)
-mangoVars=(
-    MANGOHUD=1
-    MANGOHUD_CONFIG="$(IFS=,; echo "${mangoConfig[*]}")"
-)
 
-export "${mangoVars[@]}"
+# Load overlay presets from MangoHud.conf.
+export MANGOHUD=1
 exec gamescope "${gamescopeArgs[@]}" -- steam "${steamArgs[@]}"
