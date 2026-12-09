@@ -11,6 +11,7 @@
     home.packages = with pkgs; [
         # claude-code
         deepseek-harness
-        inputs.nixpkgs-codex.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex
+        # inputs.codex.packages.${pkgs.stdenv.hostPlatform.system}.default
+        codex
     ];
 }
