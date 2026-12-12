@@ -15,7 +15,7 @@
                 xkb_options = "grp:win_space_toggle";
             };
             "type:pointer" = {
-                pointer_accel = "-1.0";
+                pointer_accel = "-0.5";
             };
         };
     };
