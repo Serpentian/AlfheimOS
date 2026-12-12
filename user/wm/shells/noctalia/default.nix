@@ -1,4 +1,4 @@
-{config, settings, ...}: let
+{config, settings, lib, ...}: let
     themeDetails = settings.themeDetails;
     profileDetails = settings.profileDetails;
     palette = {
@@ -153,17 +153,22 @@ in {
             wallpaper = {
                 enable = true;
                 directory = "${settings.dotfilesDir}/non-nix/wallpapers";
-                monitors = {
-                    "${profileDetails.monitorsPosition.left}" = {
-                        path = themeDetails.wallpaper.left;
+                monitors =
+                    {
+                        "${profileDetails.monitorsPosition.center}" = {
+                            path = themeDetails.wallpaper.center;
+                        };
+                    }
+                    // lib.optionalAttrs (profileDetails.monitorsPosition.left != null) {
+                        "${profileDetails.monitorsPosition.left}" = {
+                            path = themeDetails.wallpaper.left;
+                        };
+                    }
+                    // lib.optionalAttrs (profileDetails.monitorsPosition.right != null) {
+                        "${profileDetails.monitorsPosition.right}" = {
+                            path = themeDetails.wallpaper.right;
+                        };
                     };
-                    "${settings.profileDetails.monitorsPosition.center}" = {
-                        path = themeDetails.wallpaper.center;
-                    };
-                    "${settings.profileDetails.monitorsPosition.right}" = {
-                        path = themeDetails.wallpaper.right;
-                    };
-                };
             };
         };
     };
