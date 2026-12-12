@@ -1,8 +1,8 @@
 {...}:
 {
     imports = [
-        ./winapps
-        ./quickemu.nix
+        # ./winapps
+        # ./quickemu.nix
         # ./nemu.nix
     ];
 }
