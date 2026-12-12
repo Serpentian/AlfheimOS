@@ -1,14 +1,7 @@
 { config, lib, settings, ...}: let
     colors = config.lib.stylix.colors.withHashtag;
     deltaCommand = lib.getExe config.programs.delta.package;
-    blend = background: accent: percent: "#" + lib.concatMapStrings (offset: let
-        channel = color: lib.fromHexString (builtins.substring offset 2 color);
-        mixed = builtins.div
-            ((100 - percent) * (channel background) + percent * (channel accent)) 100;
-    in lib.toLower (lib.fixedWidthString 2 "0" (lib.toHexString mixed))) [1 3 5];
-    # Dim the existing diff shade, then tint removals relative to that shade.
-    diffBackground = blend colors.base01 "#000000" 20;
-    removedBackground = blend diffBackground colors.base08 10;
+    diff = import ../../themes/lib/diff-colors.nix { inherit lib colors; };
 in {
     programs.git = {
         enable = true;
@@ -55,10 +48,10 @@ in {
                         then "morpho"
                         else config.programs.bat.config.theme or "base16"
                     else "base16";
-                minus-style = "syntax ${removedBackground}";
-                minus-emph-style = "ul ${colors.base08} ${removedBackground}";
-                plus-style = "syntax ${diffBackground}";
-                plus-emph-style = "ul ${colors.base0B} ${diffBackground}";
+                minus-style = "syntax ${diff.removedBackground}";
+                minus-emph-style = "ul ${colors.base08} ${diff.removedBackground}";
+                plus-style = "syntax ${diff.addedBackground}";
+                plus-emph-style = "ul ${colors.base0B} ${diff.addedBackground}";
                 commit-style = "bold ${colors.base0D}";
                 commit-decoration-style = "none";
                 file-style = "omit";
