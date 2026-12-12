@@ -7,6 +7,7 @@
         ../../system/hardware/work/boot.nix
         ../../system/hardware/laptop/battery.nix
         ../../system/security/laptop/firewall.nix
+        ../../system/security/vpn/xray.nix
         ../../system/virtualization
         ../../system/gaming/nethack.nix
         ../../themes/lib/common.nix
