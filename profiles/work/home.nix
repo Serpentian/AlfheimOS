@@ -12,7 +12,8 @@
         ../../user/apps/cava.nix
         ../../user/apps/khal.nix
         ../../user/apps/ssh.nix
-        ../../user/apps/neofetch
+        ../../user/llms
+        # ../../user/apps/neofetch
         ../../user/gaming/nethack.nix
         ../../user/shells/${settings.shell}.nix
         ../../user/virtualization
@@ -26,7 +27,9 @@
     };
 
     # Add packages from the pkgs dir
-    nixpkgs.overlays = import ../../pkgs/lib/overlays.nix;
+    nixpkgs.overlays =
+        (import ../../pkgs/lib/overlays.nix )
+        ++ [ inputs.nur.overlays.default ];
     nixpkgs.config.allowUnfree = true; # Sorry, Stallman(
 
     home.packages = with pkgs; [
@@ -34,7 +37,7 @@
         yubikey-manager
         obs-studio
         tty-clock
-        teleport
+        # teleport
         rtorrent
         swayimg
         openvpn
@@ -42,6 +45,9 @@
         drawio
         gimp
         mpv
+
+        element-desktop
+        ostui
 
         # Sometimes needed for work.
         chromium
