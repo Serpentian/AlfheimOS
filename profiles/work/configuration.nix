@@ -20,8 +20,42 @@
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
     # Netorking
-    networking.hostName = settings.hostname;
-    networking.networkmanager.enable = true;
+    # networking.hostName = settings.hostname;
+    # networking.networkmanager.enable = true;
+    # environment.etc."dhcpcd.conf".text = ''
+    #     hostname
+    #
+    #     option domain_name_servers
+    #     option domain_name
+    #     option domain_search
+    #     option classless_static_routes
+    #     option interface_mtu
+    #     option ntp_servers
+    #
+    #     nohook lookup-hostname
+    # '';
+
+    networking = {
+        hostName = settings.hostname;
+        resolvconf.enable = true;
+        useDHCP = true;
+        dhcpcd = {
+            enable = true;
+            setHostname = false;
+            wait = "background";
+        };
+        supplicant.wlp0s20f3 = {
+            configFile = {
+                path = "/etc/wpa_supplicant/config.conf";
+                writable = false;
+            };
+            userControlled = {
+                enable = true;
+                group = "wheel";
+                socketDir = "/run/wpa_supplicant";
+            };
+        };
+    };
 
     # Timezone
     time.timeZone = settings.timezone;
