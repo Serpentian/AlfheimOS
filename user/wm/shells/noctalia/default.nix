@@ -2,33 +2,36 @@
     themeDetails = settings.themeDetails;
     profileDetails = settings.profileDetails;
     palette = {
+        version = 2;
+        base = "Stylix";
         dark = {
-            mPrimary = "#${config.lib.stylix.colors.base0D}";
-            mOnPrimary = "#${config.lib.stylix.colors.base00}";
-            mSecondary = "#${config.lib.stylix.colors.base0A}";
-            mOnSecondary = "#${config.lib.stylix.colors.base00}";
-            mTertiary = "#${config.lib.stylix.colors.base0C}";
-            mOnTertiary = "#${config.lib.stylix.colors.base00}";
-            mError = "#${config.lib.stylix.colors.base08}";
-            mOnError = "#${config.lib.stylix.colors.base00}";
-            mSurface = "#${config.lib.stylix.colors.base00}";
-            mOnSurface = "#${config.lib.stylix.colors.base05}";
-            mSurfaceVariant = "#${config.lib.stylix.colors.base01}";
-            mOnSurfaceVariant = "#${config.lib.stylix.colors.base05}";
-            mOutline = "#${config.lib.stylix.colors.base04}";
-            mShadow = "#${config.lib.stylix.colors.base00}";
-            mHover = "#${config.lib.stylix.colors.base02}";
-            mOnHover = "#${config.lib.stylix.colors.base05}";
+            primary = "#${config.lib.stylix.colors.base0D}";
+            on_primary = "#${config.lib.stylix.colors.base00}";
+            # Noctalia uses the secondary role for focus rings (launcher search,
+            # selected rows), so keep it purple instead of base0A (rose).
+            secondary = "#${config.lib.stylix.colors.base0D}";
+            on_secondary = "#${config.lib.stylix.colors.base00}";
+            tertiary = "#${config.lib.stylix.colors.base0C}";
+            on_tertiary = "#${config.lib.stylix.colors.base00}";
+            error = "#${config.lib.stylix.colors.base08}";
+            on_error = "#${config.lib.stylix.colors.base00}";
+            surface = "#${config.lib.stylix.colors.base00}";
+            on_surface = "#${config.lib.stylix.colors.base05}";
+            surface_container = "#${config.lib.stylix.colors.base01}";
+            on_surface_variant = "#${config.lib.stylix.colors.base05}";
+            outline_variant = "#${config.lib.stylix.colors.base04}";
+            hover = "#${config.lib.stylix.colors.base02}";
+            on_hover = "#${config.lib.stylix.colors.base05}";
 
             terminal = {
                 background = "#${config.lib.stylix.colors.base00}";
                 foreground = "#${config.lib.stylix.colors.base05}";
 
                 cursor = "#${config.lib.stylix.colors.base05}";
-                cursorText = "#${config.lib.stylix.colors.base00}";
+                cursor_text = "#${config.lib.stylix.colors.base00}";
 
-                selectionBg = "#${config.lib.stylix.colors.base02}";
-                selectionFg = "#${config.lib.stylix.colors.base05}";
+                selection_bg = "#${config.lib.stylix.colors.base02}";
+                selection_fg = "#${config.lib.stylix.colors.base05}";
 
                 normal = {
                     black = "#${config.lib.stylix.colors.base00}";
@@ -57,6 +60,7 @@
 in {
     programs.noctalia = {
         enable = true;
+        customPalettes.stylix = palette;
         settings = {
             # configure options
             theme = {
@@ -88,18 +92,17 @@ in {
                     scale = 1.25;
                 };
                 keyboard_layout = {
-                    show_icon = false;
+                    show_glyph = false;
                 };
                 media = {
                     hide_album_art = true;
                 };
                 volume = {
                     show_label = false;
-                    scroll_step = 2;
                 };
                 spacer_default = {
                     type = "spacer";
-                    lenght = 15;
+                    length = 15;
                 };
                 workspaces = {
                     style = "minimal";
@@ -151,7 +154,7 @@ in {
                 ];
             };
             wallpaper = {
-                enable = true;
+                enabled = true;
                 directory = "${settings.dotfilesDir}/non-nix/wallpapers";
                 monitors =
                     {
@@ -170,9 +173,9 @@ in {
                         };
                     };
             };
+            plugins.enabled = [
+                "noctalia/kaomoji"
+            ];
         };
     };
-
-    home.file.".config/noctalia/palettes/stylix.json".text =
-        (builtins.toJSON palette);
 }
