@@ -31,6 +31,26 @@ in {
     programs.opencode = {
         enable = true;
         # package = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
+        settings.providers.lan = {
+            name = "LAN";
+            package = "@opencode/ai/providers/openai-compatible";
+            settings = {
+                baseURL = "http://192.168.1.219:8081/v1";
+                apiKey = "{file:~/.config/opencode/api.key}";
+            };
+            models.qwen4-quality = {
+                name = "Qwen4 35B";
+                modelID = "qwen4-quality";
+                capabilities = {
+                    tools = true;
+                    reasoning = {
+                        supported = true;
+                        effort = [ "off" "low" "high" "xhigh" ];
+                    };
+                };
+            };
+        };
+
         # Keep Stylix's theme while it still targets OpenCode 1's tui.json.
         tui = lib.mkForce {};
         cli.theme.name = lib.mkIf config.stylix.targets.opencode.enable "stylix";
@@ -39,6 +59,9 @@ in {
             (lib.mapAttrs (_: color: { dark = lib.mkForce color; }) darkColors);
         # cli.session.thinking = "show";
     };
+
+    # Keep the existing user-managed opencode.json alongside these settings.
+    xdg.configFile."opencode/opencode.json".target = "opencode/opencode.jsonc";
 
     home.packages = with pkgs; [
         # claude-code
