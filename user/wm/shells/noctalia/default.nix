@@ -70,6 +70,11 @@ in {
             accessibility = {
                 ui_scale = 1.4;
             };
+            lockscreen = {
+                blur_intensity = 0.0;
+                tint_intensity = 0.0;
+                transition = ["crt"];
+            };
             shell = {
                 font_family = themeDetails.font;
                 avatar_path = themeDetails.avatar;
