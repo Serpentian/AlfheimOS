@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, settings, ...}: let
+{ config, lib, settings, ... }: let
     colors = config.lib.stylix.colors.withHashtag;
     diff = import ../../themes/lib/diff-colors.nix { inherit lib colors; };
     darkColors = {
@@ -62,11 +62,4 @@ in {
 
     # Keep the existing user-managed opencode.json alongside these settings.
     xdg.configFile."opencode/opencode.json".target = "opencode/opencode.jsonc";
-
-    home.packages = with pkgs; [
-        # claude-code
-        deepseek-harness
-        # inputs.codex.packages.${pkgs.stdenv.hostPlatform.system}.default
-        codex
-    ];
 }

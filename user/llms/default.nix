@@ -1,7 +1,8 @@
 { ... }:
 {
     imports = [
-        ./harness.nix
+        ./codex.nix
         ./herdr.nix
+        ./opencode.nix
     ];
 }
