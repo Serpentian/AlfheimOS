@@ -1,0 +1,31 @@
+# User patch layer for the declarative DeepSeek Harness TUI profile.
+#
+# OpenCode Go (Plus subscription) is exposed through the pi-ai built-in
+# `opencode-go` catalog route. The API key is resolved through the DSH
+# credential store (`~/.dsh/.credentials.yaml` under `refs`, or the
+# `OPENCODE_API_KEY` launch environment) and never stored in Nix.
+- id: llm-pi-ai
+  config:
+    providers:
+      opencode-go:
+        displayName: OpenCode Go
+        apiKeyEnv: OPENCODE_API_KEY
+
+- id: agent-default-model
+  config:
+    provider: opencode-go
+    model: deepseek-v4.1-flash
+
+# Overriding a row replaces its whole config block, so keep the TUI defaults
+# from @deepseek-harness-tui/dsh-tui together with the chosen route.
+- id: dsh-tui
+  config:
+    provider: opencode-go
+    model: deepseek-v4.1-flash
+    fullscreen: true
+    terminalImages: true
+    effort: max
+    preset: !!js process.env.DSH_TUI_PRESET ?? undefined
+    workspace: !!js process.env.DSH_TUI_WORKSPACE_TARGET ?? undefined
+    sessionId: !!js process.env.DSH_TUI_RESUME_SESSION ?? undefined
+    backend: !!js process.env.DSH_TUI_BACKEND || undefined

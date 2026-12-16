@@ -35,6 +35,7 @@
                     inputs.sops-nix.homeManagerModules.sops
                     inputs.zen-browser.homeModules.twilight
                     inputs.noctalia.homeModules.default
+                    inputs.dsh-nix.homeManagerModules.dsh
                     # inputs.chaotic.homeModules.default
                 ];
                 extraSpecialArgs = {
@@ -112,6 +113,9 @@
         codex = {
             url = "github:openai/codex";
             inputs.nixpkgs.follows = "nixpkgs";
+        };
+        dsh-nix = {
+            url = "github:Serpentian/dsh-nix";
         };
     };
 }
