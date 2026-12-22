@@ -12,8 +12,9 @@ in {
             plugins = [
                 "@deepseek-ai/dsh-base"
                 "@deepseek-harness-tui/dsh-tui@0.21.3"
+                "dsh-session-cleanup@0.3.1"
             ];
-            specsHash = "sha256-vBtkl5TvofevdKLvrZSaR95oiEZIIqTOtbKjLjdKRt4=";
+            specsHash = "sha256-sfbYfyGj/fc1cUK+1/IUW26d8kdm5NDPrGK0LeiC3xI=";
             userPatchesFile = builtins.path {
                 path = ./cordis.patch.yml;
                 name = "cordis.patch.yml";
