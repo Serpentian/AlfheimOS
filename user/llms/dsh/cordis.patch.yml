@@ -24,6 +24,10 @@
     model: deepseek-v4.1-flash
     fullscreen: true
     terminalImages: true
+    # DeepSeek splash/companion: whale-girl mascot companion (also fills the splash slot).
+    whaleGirl: true
+    companion:
+      skin: whaleGirl
     effort: max
     preset: !!js process.env.DSH_TUI_PRESET ?? undefined
     workspace: !!js process.env.DSH_TUI_WORKSPACE_TARGET ?? undefined
