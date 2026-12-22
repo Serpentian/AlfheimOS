@@ -60,7 +60,7 @@
         "${mod}+Shift+z" = exec binds.screenshot;
 
         # Enter binding modes.
-        "${mod}+r" = enterMode "Resize" "resize";
+        "${mod}+r" = enterMode "R" "R";
 
         # Navigate nested containers.
         "${mod}+Control+k" = "focus parent";
@@ -153,7 +153,7 @@ in
             keybindings = lib.mkOptionDefault keybindings;
 
             modes = {
-                resize = {
+                R = {
                     "h" = "resize shrink width 30 px";
                     "Left" = "resize shrink width 30 px";
 

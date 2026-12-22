@@ -120,6 +120,9 @@ in {
                 tray = {
                     drawer = true;
                 };
+                sway-mode = {
+                    glyph = "";
+                };
             };
             location = {
                 auto_locate = false;
@@ -149,6 +152,7 @@ in {
                 ];
                 end = [
                     "tray"
+                    "sway-mode"
                     "keyboard_layout"
                     "notifications"
                     "clipboard"
@@ -180,6 +184,7 @@ in {
             };
             plugins.enabled = [
                 "noctalia/kaomoji"
+                "ismay/sway-mode"
             ];
         };
     };
