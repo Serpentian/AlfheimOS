@@ -27,4 +27,5 @@ final: prev: {
     _neonmodem = final.callPackage ../neonmodem.nix {};
     _nyarch-assistant = final.callPackage ../nyarch-assistant.nix {};
     _msgpuck = final.callPackage ../msgpuck.nix {};
+    _supertuxkart = final.callPackage ../supertuxkart.nix {};
 }

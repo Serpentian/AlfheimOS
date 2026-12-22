@@ -1,7 +1,7 @@
 {pkgs, ...}:
 {
     home.packages = with pkgs; [
-        supertuxkart
+        _supertuxkart
         # zeroad
         wesnoth
         xonotic

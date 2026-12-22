@@ -7,4 +7,5 @@
     _neonmodem = pkgs.callPackage ./neonmodem.nix {};
     _nyarch-assistant = pkgs.callPackage ./nyarch-assistant.nix {};
     _msgpuck = pkgs.callPackage ./msgpuck.nix {};
+    _supertuxkart = pkgs.callPackage ./supertuxkart.nix {};
 }
