@@ -1,4 +1,10 @@
-{ inputs, pkgs, ... }: {
+{ inputs, pkgs, lib, config, settings, ... }: let
+    dshTheme = import ./theme.nix {
+        inherit lib;
+        colors = config.lib.stylix.colors.withHashtag;
+        themeName = settings.theme;
+    };
+in {
     programs.dsh = {
         enable = true;
         package = inputs.dsh-nix.packages.${pkgs.stdenv.hostPlatform.system}.dsh;
@@ -14,4 +20,11 @@
             };
         };
     };
+
+    # Keep DSH TUI colors consistent with the Stylix palette used by
+    # delta/bat/OpenCode. Pin the theme id via env because `/theme` writes
+    # ~/.dsh-tui/theme.json at runtime.
+    home.file.".dsh-tui/themes/${dshTheme.name}.json".text =
+        builtins.toJSON dshTheme;
+    home.sessionVariables.DSH_TUI_THEME = dshTheme.name;
 }
