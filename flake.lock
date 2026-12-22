@@ -232,17 +232,17 @@
     "dsh": {
       "flake": false,
       "locked": {
-        "lastModified": 1797402283,
-        "narHash": "sha256-m7FOBbAPgNjpGAnvKnW/aoqTJrDotoBnEResLqOdzLY=",
+        "lastModified": 1797232665,
+        "narHash": "sha256-0c8NkpQYQ64CLh2zvP/I0w2QIeQYqSPijsOxE52qMNI=",
         "owner": "deepseek-ai",
         "repo": "deepseek-harness",
-        "rev": "181d6850adc0aee018af2e4d66def7f42f23e3be",
+        "rev": "3c8592f5417a5cb74e52832ac656260f3a3b58ee",
         "type": "github"
       },
       "original": {
         "owner": "deepseek-ai",
         "repo": "deepseek-harness",
-        "rev": "181d6850adc0aee018af2e4d66def7f42f23e3be",
+        "rev": "3c8592f5417a5cb74e52832ac656260f3a3b58ee",
         "type": "github"
       }
     },
@@ -252,15 +252,16 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797438223,
-        "narHash": "sha256-faLd1YAS8sonyTZCGYqBlnFuxL2vyidi8uyTzQMTzMw=",
+        "lastModified": 1797951096,
+        "narHash": "sha256-o6lx7hEfmQ6UQcaDzCexgSuUOwHDRQQaqrEyswhveM4=",
         "owner": "Serpentian",
         "repo": "dsh-nix",
-        "rev": "42ac66b0be4b01f4822424b9424aaaf24500b1de",
+        "rev": "97c142a3af4d2880628bd3a76c72af19408d27f1",
         "type": "github"
       },
       "original": {
         "owner": "Serpentian",
+        "ref": "pr/upgrade-dsh",
         "repo": "dsh-nix",
         "type": "github"
       }

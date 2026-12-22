@@ -115,7 +115,7 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         dsh-nix = {
-            url = "github:Serpentian/dsh-nix";
+            url = "github:Serpentian/dsh-nix/pr/upgrade-dsh";
         };
     };
 }
