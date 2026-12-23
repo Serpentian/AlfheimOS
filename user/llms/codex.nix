@@ -3,5 +3,6 @@
         # claude-code
         # inputs.codex.packages.${pkgs.stdenv.hostPlatform.system}.default
         codex
+        bubblewrap
     ];
 }
