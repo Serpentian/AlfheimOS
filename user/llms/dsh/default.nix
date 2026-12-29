@@ -28,4 +28,5 @@ in {
     home.file.".dsh-tui/themes/${dshTheme.name}.json".text =
         builtins.toJSON dshTheme;
     home.sessionVariables.DSH_TUI_THEME = dshTheme.name;
+    home.sessionVariables.LOCAL_LLAMA_API_KEY = "local";
 }

@@ -10,6 +10,52 @@
       opencode-go:
         displayName: OpenCode Go
         apiKeyEnv: OPENCODE_API_KEY
+        retryPolicy:
+          mode: normal
+          maxRetries: 5
+          retryableCodes:
+            - EMPTY_RESPONSE
+            - INVALID_TOOL_ARGUMENTS
+            - RATE_LIMIT
+            - SERVER
+            - TIMEOUT
+            - TRANSPORT
+            - STREAM_CLOSED
+      # Local Muse-Glimmer models served by the llama.cpp router on port 8082.
+      local:
+        displayName: Local llama.cpp
+        apiKeyEnv: LOCAL_LLAMA_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:8082/v1
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          maxTokensField: max_tokens
+          thinkingFormat: openai
+        models:
+          - id: muse-glimmer-30b
+            name: Muse-Glimmer 1.5 30B (Ora 3.1bpw)
+            contextWindow: 131072
+            maxTokens: 32768
+            input: [text]
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+              max: xhigh
+          - id: muse-glimmer-uncensored
+            name: Muse-Glimmer 1.5 30B Uncensored (IQ3_S_RCO)
+            contextWindow: 131072
+            maxTokens: 32768
+            input: [text]
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
+              xhigh: xhigh
+              max: xhigh
 
 - id: agent-default-model
   config:
