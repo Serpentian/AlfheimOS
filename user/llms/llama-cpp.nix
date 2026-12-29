@@ -15,7 +15,7 @@ let
         n-gpu-layers = 999
         flash-attn = on
         ctx-size = 131072
-        parallel = 1
+        parallel = 2
         kv-unified = true
         batch-size = 1024
         ubatch-size = 256
